@@ -3,300 +3,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Первая волна русской эмиграции: Личности</title>
+    <title>Русское Зарубежье: Судьбы</title>
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --accent-color: #8e44ad;
-            --bg-color: #f4f1ea;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-            --secondary-text: #666666;
+            --bg-color: #1e1e1e;
+            --slide-bg: #f4f4f4;
+            --text-color: #222;
+            --accent-color: #2c3e50;
+            --meta-color: #555;
         }
 
-        body {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        header {
-            background-color: var(--primary-color);
-            color: #fff;
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 4px solid var(--accent-color);
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden; /* Скрываем скроллбар браузера */
         }
 
-        h1 {
-            margin: 0;
-            font-size: 2.5em;
-            letter-spacing: 1px;
-            font-weight: normal;
+        /* Контейнер для слайдов с привязкой (Scroll Snap) */
+        .presentation-container {
+            height: 100vh;
+            width: 100vw;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
         }
 
-        p.subtitle {
-            font-style: italic;
-            opacity: 0.8;
-            margin-top: 10px;
+        /* Один слайд на весь экран */
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: row;
+            background-color: var(--slide-bg);
+            border-bottom: 2px solid #ccc;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid #dcdcdc;
-            border-radius: 4px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            overflow: hidden;
-            transition: transform 0.2s ease;
+        /* Половина слайда для одной персоны */
+        .person-card {
+            flex: 1;
+            height: 100%;
+            padding: 40px;
             display: flex;
             flex-direction: column;
+            border-right: 1px solid #ddd;
+            overflow-y: auto; /* Если текст не влезает на маленьких экранах */
         }
 
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 12px rgba(0,0,0,0.1);
+        .person-card:last-child {
+            border-right: none;
         }
 
-        .card-header {
-            display: flex;
-            padding: 20px;
-            border-bottom: 1px solid #eee;
-            align-items: center;
-        }
-
-        .photo-frame {
-            flex-shrink: 0;
-            width: 100px;
-            height: 120px;
-            margin-right: 20px;
+        /* Блок фотографии */
+        .photo-container {
+            width: 100%;
+            height: 45%; /* Фото занимает почти половину высоты */
+            margin-bottom: 25px;
             background-color: #ddd;
+            border-radius: 4px;
             overflow: hidden;
-            border: 1px solid #ccc;
-            border-radius: 2px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
 
-        .photo-frame img {
+        .photo-container img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: sepia(20%); /* Легкий эффект старины */
+            object-position: top center;
+            transition: transform 0.5s ease;
         }
 
-        .person-name {
-            flex-grow: 1;
+        .person-card:hover .photo-container img {
+            transform: scale(1.02);
         }
 
-        .person-name h2 {
-            margin: 0;
-            font-size: 1.4em;
-            color: var(--primary-color);
+        /* Текстовая часть */
+        .content {
+            flex: 1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .profession {
+            font-size: 1.1rem;
+            color: var(--meta-color);
             font-style: italic;
-            color: var(--accent-color);
-            font-size: 0.95em;
+            margin-bottom: 20px;
+            display: block;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            width: fit-content;
         }
 
-        .card-body {
-            padding: 20px;
-            flex-grow: 1;
-            font-size: 0.95em;
-        }
-
-        .info-block {
+        .data-row {
             margin-bottom: 15px;
         }
 
         .label {
             font-weight: bold;
-            color: var(--primary-color);
-            font-size: 0.9em;
+            font-size: 0.9rem;
+            color: #666;
             text-transform: uppercase;
             display: block;
             margin-bottom: 4px;
         }
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            margin-top: 40px;
-            color: var(--secondary-text);
-            font-size: 0.9em;
-            border-top: 1px solid #ddd;
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            text-align: justify;
         }
 
-        @media (max-width: 600px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-            .card-header {
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .slide {
                 flex-direction: column;
-                text-align: center;
+                height: auto; /* Отменяем фиксацию высоты для мобильных */
             }
-            .photo-frame {
-                margin-right: 0;
-                margin-bottom: 15px;
+            .presentation-container {
+                overflow-y: auto;
+                scroll-snap-type: none;
+            }
+            .person-card {
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            .photo-container {
+                height: 300px;
             }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>Судьбы в изгнании</h1>
-    <p class="subtitle">Представители первой волны русской эмиграции</p>
-</header>
+<div class="presentation-container">
 
-<div class="container">
-    <div class="grid">
-        
-        <!-- Персоналия 1: Писатель (Франция) -->
-        <article class="card">
-            <div class="card-header">
-                <div class="photo-frame">
-                    <!-- Ссылка на фото из Wikimedia Commons -->
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Ivan_Bunin_1933.jpg/480px-Ivan_Bunin_1933.jpg" alt="Иван Бунин">
+    <!-- СЛАЙД 1 -->
+    <section class="slide">
+        <!-- Персона 1: Иван Беляев -->
+        <article class="person-card">
+            <div class="photo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/94/Juan_Belaieff.jpg" alt="Иван Беляев">
+            </div>
+            <div class="content">
+                <h2>Иван Беляев</h2>
+                <span class="profession">Генерал-майор, картограф, этнограф</span>
+
+                <div class="data-row">
+                    <span class="label">Биография</span>
+                    <p>Участник Первой мировой и Гражданской войн (Добровольческая армия). В 1924 году прибыл в Парагвай. Возглавил инженерное управление армии Парагвая, исследовал труднодоступную область Чако-Бореаль. Внес решающий вклад в победу Парагвая в Чакской войне (1932–1935). Первый правозащитник парагвайских индейцев, получивший титул «кланового вождя».</p>
                 </div>
-                <div class="person-name">
-                    <h2>Иван Бунин</h2>
-                    <span class="profession">Писатель, поэт, лауреат Нобелевской премии</span>
+                <div class="data-row">
+                    <span class="label">Причина эмиграции</span>
+                    <p>Эвакуация из Крыма с армией Врангеля в 1920 году. Неприятие большевизма, невозможность продолжать военную службу на родине.</p>
+                </div>
+                <div class="data-row">
+                    <span class="label">Страны проживания</span>
+                    <p>Турция (Галлиполи), Болгария, Аргентина, <strong>Парагвай</strong>.</p>
+                </div>
+                <div class="data-row">
+                    <span class="label">Захоронение</span>
+                    <p>Асунсьон, <strong>Парагвай</strong> (по завещанию — на территории индейцев макка).</p>
                 </div>
             </div>
-            <div class="card-body">
-                <div class="info-block">
-                    <span class="label">Краткая биография</span>
-                    <p>Великий русский писатель, первый русский лауреат Нобелевской премии по литературе (1933). Автор романа «Жизнь Арсеньева», цикла рассказов «Тёмные аллеи» и дневника «Окаянные дни».</p>
+        </article>
+
+        <!-- Персона 2: Зинаида Серебрякова -->
+        <article class="person-card">
+            <div class="photo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Serebryakova_Z.E._SelfPortrait_1956.jpg" alt="Зинаида Серебрякова">
+            </div>
+            <div class="content">
+                <h2>Зинаида Серебрякова</h2>
+                <span class="profession">Художник, участница «Мира искусства»</span>
+
+                <div class="data-row">
+                    <span class="label">Биография</span>
+                    <p>Одна из первых русских женщин, вошедших в историю живописи. После революции имение было сожжено, муж умер от тифа. Оставшись с четырьмя детьми и больной матерью без средств к существованию, уехала в Париж для заработка, планируя вернуться, но «железный занавес» разлучил её с двумя детьми на 36 лет.</p>
                 </div>
-                <div class="info-block">
-                    <span class="label">Причины эмиграции</span>
-                    <p>Категорически не принял Октябрьскую революцию 1917 года, расценивая её как катастрофу для России. В 1918 году уехал из Москвы в Одессу, а в 1920 году покинул страну.</p>
+                <div class="data-row">
+                    <span class="label">Причина эмиграции</span>
+                    <p>Экономическая безысходность, невозможность содержать семью в Советской России, угроза репрессий из-за дворянского происхождения.</p>
                 </div>
-                <div class="info-block">
+                <div class="data-row">
                     <span class="label">Страны проживания</span>
-                    <p>Турция, Болгария, <strong>Франция</strong> (Париж, Грасс).</p>
+                    <p><strong>Франция</strong> (Париж), путешествия в Марокко.</p>
                 </div>
-                <div class="info-block">
-                    <span class="label">Место захоронения</span>
+                <div class="data-row">
+                    <span class="label">Захоронение</span>
                     <p>Кладбище Сент-Женевьев-де-Буа, <strong>Франция</strong>.</p>
                 </div>
             </div>
         </article>
+    </section>
 
-        <!-- Персоналия 2: Композитор (США) -->
-        <article class="card">
-            <div class="card-header">
-                <div class="photo-frame">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Sergei_Rachmaninoff_cph.3a40575.jpg/480px-Sergei_Rachmaninoff_cph.3a40575.jpg" alt="Сергей Рахманинов">
-                </div>
-                <div class="person-name">
-                    <h2>Сергей Рахманинов</h2>
-                    <span class="profession">Композитор, пианист, дирижер</span>
-                </div>
+    <!-- СЛАЙД 2 -->
+    <section class="slide">
+        <!-- Персона 3: Никодим Кондаков -->
+        <article class="person-card">
+            <div class="photo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Nikodim_Kondakov_1920s.jpg" alt="Никодим Кондаков">
             </div>
-            <div class="card-body">
-                <div class="info-block">
-                    <span class="label">Краткая биография</span>
-                    <p>Гениальный композитор-симфонист и пианист-виртуоз. Создал уникальный стиль, объединивший романтизм с русской душой. В эмиграции прославился как один из величайших пианистов эпохи.</p>
+            <div class="content">
+                <h2>Никодим Кондаков</h2>
+                <span class="profession">Историк искусства, византинист, академик</span>
+
+                <div class="data-row">
+                    <span class="label">Биография</span>
+                    <p>Выдающийся ученый, создатель иконографического метода изучения искусства. Преподавал в Одесском и Петербургском университетах. В эмиграции стал профессором Карлова университета. Вокруг него в Праге сложился научный кружок, переросший в знаменитый Институт имени Н.П. Кондакова (Seminarium Kondakovianum).</p>
                 </div>
-                <div class="info-block">
-                    <span class="label">Причины эмиграции</span>
-                    <p>Воспользовавшись приглашением на гастроли в Скандинавию, покинул Россию в декабре 1917 года вместе с семьей. Из-за политической нестабильности и угрозы жизни решил не возвращаться.</p>
+                <div class="data-row">
+                    <span class="label">Причина эмиграции</span>
+                    <p>Бежал от красного террора из Одессы в 1920 году. Идеологическое неприятие советской власти.</p>
                 </div>
-                <div class="info-block">
+                <div class="data-row">
                     <span class="label">Страны проживания</span>
-                    <p>Швеция, Швейцария, <strong>США</strong>.</p>
+                    <p>Турция (Константинополь), Болгария, <strong>Чехословакия</strong> (Прага).</p>
                 </div>
-                <div class="info-block">
-                    <span class="label">Место захоронения</span>
-                    <p>Кладбище Кенсико (Валхалла, Нью-Йорк), <strong>США</strong>.</p>
+                <div class="data-row">
+                    <span class="label">Захоронение</span>
+                    <p>Ольшанское кладбище (Прага), <strong>Чехия</strong>.</p>
                 </div>
             </div>
         </article>
 
-        <!-- Персоналия 3: Военный (Сербия) -->
-        <article class="card">
-            <div class="card-header">
-                <div class="photo-frame">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Wrangel_Pyotr_Nikolaevich.jpg/480px-Wrangel_Pyotr_Nikolaevich.jpg" alt="Петр Врангель">
-                </div>
-                <div class="person-name">
-                    <h2>Петр Врангель</h2>
-                    <span class="profession">Военачальник, Генерал-лейтенант</span>
-                </div>
+        <!-- Персона 4: Питирим Сорокин -->
+        <article class="person-card">
+            <div class="photo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Pitirim_Sorokin.jpg" alt="Питирим Сорокин">
             </div>
-            <div class="card-body">
-                <div class="info-block">
-                    <span class="label">Краткая биография</span>
-                    <p>Известен как «Чёрный барон». Один из главных руководителей Белого движения на Юге России. Главнокомандующий Русской армией в Крыму.</p>
+            <div class="content">
+                <h2>Питирим Сорокин</h2>
+                <span class="profession">Социолог, культуролог</span>
+
+                <div class="data-row">
+                    <span class="label">Биография</span>
+                    <p>Секретарь Александра Керенского, член партии эсеров. В эмиграции стал основоположником теории социальной стратификации и социальной мобильности. Основал социологический факультет Гарвардского университета, руководил им до 1942 года. Президент Американской социологической ассоциации.</p>
                 </div>
-                <div class="info-block">
-                    <span class="label">Причины эмиграции</span>
-                    <p>Участвовал в Белом движении. Организовал масштабную эвакуацию Русской армии и гражданских лиц из Крыма в 1920 году после поражения в Гражданской войне.</p>
+                <div class="data-row">
+                    <span class="label">Причина эмиграции</span>
+                    <p>Осужден на высылку в 1922 году (пассажир «Философского парохода»). В.И. Ленин лично назвал его идеи «крепостничеством».</p>
                 </div>
-                <div class="info-block">
+                <div class="data-row">
                     <span class="label">Страны проживания</span>
-                    <p>Турция, Королевство СХС (Югославия), Бельгия.</p>
+                    <p>Германия (Берлин), Чехословакия (Прага), <strong>США</strong> (Бостон).</p>
                 </div>
-                <div class="info-block">
-                    <span class="label">Место захоронения</span>
-                    <p>Церковь Святой Троицы (Белград), <strong>Сербия</strong>. (Скончался в Брюсселе, перезахоронен в Белграде).</p>
+                <div class="data-row">
+                    <span class="label">Захоронение</span>
+                    <p>Кладбище Бернард (штат Массачусетс), <strong>США</strong>.</p>
                 </div>
             </div>
         </article>
+    </section>
 
-        <!-- Персоналия 4: Балерина (Великобритания) -->
-        <article class="card">
-            <div class="card-header">
-                <div class="photo-frame">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Anna_Pavlova_in_The_Dying_Swan.jpg/438px-Anna_Pavlova_in_The_Dying_Swan.jpg" alt="Анна Павлова">
-                </div>
-                <div class="person-name">
-                    <h2>Анна Павлова</h2>
-                    <span class="profession">Артистка балета, прима-балерина</span>
-                </div>
-            </div>
-            <div class="card-body">
-                <div class="info-block">
-                    <span class="label">Краткая биография</span>
-                    <p>Легенда мирового балета, символ русского хореографического искусства начала XX века. Всемирную славу ей принесла миниатюра «Умирающий лебедь».</p>
-                </div>
-                <div class="info-block">
-                    <span class="label">Причины эмиграции</span>
-                    <p>В 1914 году уехала на гастроли и оказалась отрезана от родины началом Первой мировой войны, а затем и революцией. Приняла решение остаться в Европе.</p>
-                </div>
-                <div class="info-block">
-                    <span class="label">Страны проживания</span>
-                    <p><strong>Великобритания</strong> (Лондон), постоянные гастроли по всему миру.</p>
-                </div>
-                <div class="info-block">
-                    <span class="label">Место захоронения</span>
-                    <p>Крематорий Голдерс-Грин (Лондон), <strong>Великобритания</strong>.</p>
-                </div>
-            </div>
-        </article>
-
-    </div>
 </div>
-
-<footer>
-    <p>Подготовлено на основе материалов Дома русского зарубежья им. А. Солженицына</p>
-</footer>
 
 </body>
 </html>
